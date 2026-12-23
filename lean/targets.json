@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-115515-69DC-LarisReversalProductDigitCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "90010ad00cf201ee50eee147b82a027c4f4107b1b49b1bb270e680c0a575ee23",
+      "source": {
+        "revision": "b2c7e83bcd49229d70864ff8cee6be9ef0cbb287",
+        "path": "README.md",
+        "sha256": "14b8720da6366abc1929936d176a41a00f1264ba020f1fcdcc1eeb304efcb42a",
+        "authors": [
+          "Tomas Laris"
+        ],
+        "locator": "OEIS A401895, revision twelve, lines five to eight and eleven to fifteen, changes under appending zeros and reversing the input, and infinite recurrence",
+        "prior_credit": "Tomas Laris stated the two identities and explained the infinite families using powers of ten and the first occurrences in A401895."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, reverse the digits in its usual decimal expansion and read the result as an integer $r(n)$. Discard leading zeros in the reversal. Let $a(n)$ be the number of distinct decimal digits in $n\\,r(n)$.\n\nFor every integer $m\\ge1$, $a(10^m n)=a(n)$ if $n\\,r(n)$ contains a zero, and $a(10^m n)=a(n)+1$ otherwise. If $10\\nmid n$, then $a(n)=a(r(n))$.\n\nFor $m\\ge1$, $a(10^m)=2$. For each $n$ in $\\{13,17,119,147,1069,1089,10396,14979\\}$ and every integer $m\\ge1$, $a(10^m n)=a(n)$.\n\nEach integer $k$ from $2$ through $10$ occurs as $a(n)$ for arbitrarily large $n$.",
+          "title": "Appending zeros and recurring digit counts in reversal products",
+          "value": "The formulas separate the two possible effects of a final zero and give infinite families for every count from two through ten."
+        },
+        "zh": {
+          "statement": "把正整数 $n$ 的十进制数字从后往前读，去掉倒序后开头的零，所得整数记为 $r(n)$。记乘积 $n\\,r(n)$ 中不同的十进制数字的个数为 $a(n)$。\n\n任取整数 $m\\ge1$。若 $n\\,r(n)$ 含有数字零，则 $a(10^m n)=a(n)$，否则 $a(10^m n)=a(n)+1$。 若 $10\\nmid n$，则 $a(n)=a(r(n))$。\n\n当整数 $m\\ge1$ 时，$a(10^m)=2$。若 $n$ 属于 $\\{13,17,119,147,1069,1089,10396,14979\\}$，则对每个整数 $m\\ge1$ 都有 $a(10^m n)=a(n)$。\n\n对每个整数 $2\\le k\\le10$，都有任意大的正整数 $n$ 满足 $a(n)=k$。",
+          "title": "给整数末尾添零后，倒序乘积中不同数字的个数如何变化？",
+          "value": "公式区分乘积本来是否含零，并给出从两种到十种数字的无穷多组实例。"
+        }
+      }
+    }
+  }
 }

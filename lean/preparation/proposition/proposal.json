@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "product of n and its digit reversal",
+      "id": "input",
+      "lean_fragment": "def larisReverse (n : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "digit reversal",
+      "id": "reverse",
+      "lean_fragment": "Nat.ofDigits 10 (Nat.digits 10 n).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of n and its digit reversal",
+      "id": "product",
+      "lean_fragment": "n * larisReverse n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct decimal digits",
+      "id": "digits",
+      "lean_fragment": "(Nat.digits 10 (larisProduct n)).toFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any n >= 1 and m >= 1",
+      "id": "domains",
+      "lean_fragment": "∀ n m : ℕ, 1 ≤ n → 1 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(10^m*n)",
+      "id": "scale",
+      "lean_fragment": "larisCount (10 ^ m * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if 0 occurs in n*r(n)",
+      "id": "condition",
+      "lean_fragment": "if 0 ∈ Nat.digits 10 (larisProduct n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a(10^m*n) = a(n) + 1 otherwise",
+      "id": "branches",
+      "lean_fragment": "then larisCount n else larisCount n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If n is not divisible by 10",
+      "id": "nodrop",
+      "lean_fragment": "¬ 10 ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = a(r(n))",
+      "id": "reflect",
+      "lean_fragment": "larisCount n = larisCount (larisReverse n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(10^m) = 2",
+      "id": "two",
+      "lean_fragment": "1 ≤ m → larisCount (10 ^ m) = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "13, 17, 119, 147, 1069, 1089, 10396, and 14979",
+      "id": "family",
+      "lean_fragment": "[13,17,119,147,1069,1089,10396,14979]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(10^m*n) = a(n) for all m >= 1",
+      "id": "unchanged",
+      "lean_fragment": "1 ≤ m → larisCount (10 ^ m * n) = larisCount n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every value from 2 through 10",
+      "id": "countset",
+      "lean_fragment": "2 ≤ k → k ≤ 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "occurs infinitely often",
+      "id": "unbounded",
+      "lean_fragment": "∀ B : ℕ, ∃ n : ℕ, B < n ∧ larisCount n = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b2c7e83bcd49229d70864ff8cee6be9ef0cbb287",
+  "reading": {
+    "en": {
+      "contribution": "The formulas separate the two possible effects of a final zero and give infinite families for every count from two through ten.",
+      "credit": "Tomas Laris stated the two identities and explained the infinite families using powers of ten and the first occurrences in A401895.",
+      "motivation": "Does adding zeros always increase the number of distinct digits in the product?",
+      "statement": "For a positive integer $n$, reverse the digits in its usual decimal expansion and read the result as an integer $r(n)$. Discard leading zeros in the reversal. Let $a(n)$ be the number of distinct decimal digits in $n\\,r(n)$.\n\nFor every integer $m\\ge1$, $a(10^m n)=a(n)$ if $n\\,r(n)$ contains a zero, and $a(10^m n)=a(n)+1$ otherwise. If $10\\nmid n$, then $a(n)=a(r(n))$.\n\nFor $m\\ge1$, $a(10^m)=2$. For each $n$ in $\\{13,17,119,147,1069,1089,10396,14979\\}$ and every integer $m\\ge1$, $a(10^m n)=a(n)$.\n\nEach integer $k$ from $2$ through $10$ occurs as $a(n)$ for arbitrarily large $n$.",
+      "title": "Appending zeros and recurring digit counts in reversal products"
+    },
+    "zh": {
+      "contribution": "公式区分乘积本来是否含零，并给出从两种到十种数字的无穷多组实例。",
+      "credit": "Tomas Laris 在 A401895 给出两个等式，并用十的幂和各值的首次出现位置说明哪些数字种数会无穷多次出现。",
+      "motivation": "给原数末尾添零，一定会使乘积中不同数字的个数增加吗？",
+      "statement": "把正整数 $n$ 的十进制数字从后往前读，去掉倒序后开头的零，所得整数记为 $r(n)$。记乘积 $n\\,r(n)$ 中不同的十进制数字的个数为 $a(n)$。\n\n任取整数 $m\\ge1$。若 $n\\,r(n)$ 含有数字零，则 $a(10^m n)=a(n)$，否则 $a(10^m n)=a(n)+1$。 若 $10\\nmid n$，则 $a(n)=a(r(n))$。\n\n当整数 $m\\ge1$ 时，$a(10^m)=2$。若 $n$ 属于 $\\{13,17,119,147,1069,1089,10396,14979\\}$，则对每个整数 $m\\ge1$ 都有 $a(10^m n)=a(n)$。\n\n对每个整数 $2\\le k\\le10$，都有任意大的正整数 $n$ 满足 $a(n)=k$。",
+      "title": "给整数末尾添零后，倒序乘积中不同数字的个数如何变化？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-115515-69DC-LarisReversalProductDigitCounts",
+  "review_scope": {
+    "boundary_cases": "Use positive powers of ten only. Test zero in the unscaled product. Reversal symmetry assumes the units digit of the input is nonzero. Unbounded positive witnesses express infinite occurrence, including both endpoints two and ten.",
+    "correspondence": {
+      "conclusion": "Both shift cases, the reversal rule, all the stated witness families and their unbounded occurrence hold.",
+      "correspondence": "Nat.digits lists the decimal digits with units first. Reversing that list and using Nat.ofDigits gives the numerical reversal even for a trailing zero. Multiplication precedes the second digit expansion. Conversion to a finite set counts each symbol once, including zero when present. Only positive inputs are involved. Use positive powers of ten only. Test zero in the unscaled product. Reversal symmetry assumes the units digit of the input is nonzero. Unbounded positive witnesses express infinite occurrence, including both endpoints two and ten.",
+      "definitions": "Use the usual decimal expansion without padding. A zero appearing in the product counts as a digit. Multiple occurrences of a digit count once.",
+      "hypotheses": "All positive inputs and exponents for the shift, inputs not divisible by ten for symmetry, and counts from two to ten for recurrence.",
+      "reviewer": "site-review-LVVlz290vdyqR36LF_jeaWJNhNd9mnW941PcGutqG6k",
+      "scope": "Use positive powers of ten only. Test zero in the unscaled product. Reversal symmetry assumes the units digit of the input is nonzero. Unbounded positive witnesses express infinite occurrence, including both endpoints two and ten.",
+      "source_statement": "For a positive integer $n$, reverse the digits in its usual decimal expansion and read the result as an integer $r(n)$. Discard leading zeros in the reversal. Let $a(n)$ be the number of distinct decimal digits in $n\\,r(n)$.\n\nFor every integer $m\\ge1$, $a(10^m n)=a(n)$ if $n\\,r(n)$ contains a zero, and $a(10^m n)=a(n)+1$ otherwise. If $10\\nmid n$, then $a(n)=a(r(n))$.\n\nFor $m\\ge1$, $a(10^m)=2$. For each $n$ in $\\{13,17,119,147,1069,1089,10396,14979\\}$ and every integer $m\\ge1$, $a(10^m n)=a(n)$.\n\nEach integer $k$ from $2$ through $10$ occurs as $a(n)$ for arbitrarily large $n$."
+    },
+    "dependencies": "Natural number arithmetic, base ten digit lists, list reversal, numeric reconstruction and finite set cardinality.",
+    "domains": "Use the usual decimal expansion without padding. A zero appearing in the product counts as a digit. Multiple occurrences of a digit count once.",
+    "nonvacuity": "Ten and twelve illustrate the two branches. The first has a zero in the product and the second does not. The count at one is excluded only from the infinite recurrence claim.",
+    "preparer": "site-publication-b2c7e83bcd49229d70864ff8cee6be9ef0cbb287",
+    "reviewer": "site-review-LVVlz290vdyqR36LF_jeaWJNhNd9mnW941PcGutqG6k",
+    "source_sha256": "14b8720da6366abc1929936d176a41a00f1264ba020f1fcdcc1eeb304efcb42a",
+    "target_digest": "90010ad00cf201ee50eee147b82a027c4f4107b1b49b1bb270e680c0a575ee23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomas Laris"
+    ],
+    "locator": "OEIS A401895, revision twelve, lines five to eight and eleven to fifteen, changes under appending zeros and reversing the input, and infinite recurrence",
+    "path": "README.md",
+    "prior_credit": "Tomas Laris stated the two identities and explained the infinite families using powers of ten and the first occurrences in A401895.",
+    "revision": "b2c7e83bcd49229d70864ff8cee6be9ef0cbb287",
+    "sha256": "14b8720da6366abc1929936d176a41a00f1264ba020f1fcdcc1eeb304efcb42a"
+  },
+  "source_digest": "14b8720da6366abc1929936d176a41a00f1264ba020f1fcdcc1eeb304efcb42a",
+  "sources": {
+    "README.md": {
+      "sha256": "14b8720da6366abc1929936d176a41a00f1264ba020f1fcdcc1eeb304efcb42a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Finset.Card\n\ndef larisReverse (n : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 n).reverse\n\ndef larisProduct (n : ℕ) : ℕ := n * larisReverse n\n\ndef larisCount (n : ℕ) : ℕ :=\n  (Nat.digits 10 (larisProduct n)).toFinset.card\n\ndef wishpool_target_prop : Prop :=\n  (∀ n m : ℕ, 1 ≤ n → 1 ≤ m →\n    larisCount (10 ^ m * n) =\n      if 0 ∈ Nat.digits 10 (larisProduct n) then larisCount n else larisCount n + 1) ∧\n  (∀ n : ℕ, 1 ≤ n → ¬ 10 ∣ n → larisCount n = larisCount (larisReverse n)) ∧\n  (∀ m : ℕ, 1 ≤ m → larisCount (10 ^ m) = 2) ∧\n  (∀ n ∈ [13,17,119,147,1069,1089,10396,14979], ∀ m : ℕ,\n    1 ≤ m → larisCount (10 ^ m * n) = larisCount n) ∧\n  (∀ k : ℕ, 2 ≤ k → k ≤ 10 → ∀ B : ℕ, ∃ n : ℕ, B < n ∧ larisCount n = k)\n",
+    "state": "preparing",
+    "target_digest": "90010ad00cf201ee50eee147b82a027c4f4107b1b49b1bb270e680c0a575ee23"
+  },
+  "target_id": "proposition"
+}
